@@ -2,10 +2,6 @@
 # Phase 1: First-order kinetics
 # Phase 2: Gompertz model (with lag)
 # Plateau = lambda2 - t_saturation (transition gap)
-# ✅ Auto-install required libraries (safe to include at the top of your script)
-import sys
-import subprocess
-##
 
 import pandas as pd
 import numpy as np
@@ -32,7 +28,7 @@ def two_phase_model(t, P1max, P2max, k, Rm, e, lam2):
     # Phase 1: first-order
     phase1 = P1max * (1 - np.exp(-k * t))
     # Phase 2: Gompertz with lag
-    phase2 = P2max * np.exp(-np.exp(np.clip((Rm * e / P2max) * (lam2 - t) + 1, -200, 200)))
+    phase2 = P2max * np.exp(-np.exp(np.clip((Rm * e / P2max) * (lam2 - t) + 1, -300, 200)))
     return phase1 + phase2
 
 # --- 4. Parameter bounds ---
